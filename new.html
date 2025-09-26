@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events</title>
+    <link rel="stylesheet" href="new.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <nav>
+        <div class="menu_bar">
+           <div class="menu-grid">
+                <h1 class="logo">Sarahs<span>Events</span></h1>
+                <label for="menu-toggle" class="hamburger">
+                    <i class="fas fa-bars" id="hum"></i>
+                </label>
+            </div>
+            <input type="checkbox" id="menu-toggle">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li class="dropdown">
+                    <a href="services.html" class="dropdown-toggle">Services<i class="fas fa-caret-down"></i></a>
+                    <div class="dropdown_menu">
+                        <ul>
+                            <li><a href="birth.html">Birthday</a></li>
+                            <li><a href="proposal.html">Proposal</a></li>
+                            <li><a href="pre.html">Pre-Wedding</a></li>
+                            <li><a href="wed.html">Wedding</a></li>
+                            <li><a href="shower.html">Baby Shower</a></li>
+                            <li><a href="new.html">Newborn</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="zoom">
+        <div class="zoom-box">
+            <img src="pics/Newborn baby/newborn photo-5.jpg" alt="image 1">
+            <img src="pics/Newborn baby/newborn photo fam-5.jpg" alt="image 2">
+            <img src="pics/Newborn baby/newborn photo-4.jpg" alt="image 3">
+            <img src="pics/Newborn baby/newborn phot-2.jpg" alt="image 4">
+        </div>
+    </div>
+
+    <div class="choco">
+        <div class="milk">
+            <img src="pics/Newborn baby/newborn photo-8.webp" alt="">
+        </div>
+
+        <div class="powder">
+            <h2> Pure Beginnings </h2>
+            <p>A newborn photoshoot captures the very first moments of life — soft skin, tiny fingers, peaceful dreams. These timeless portraits freeze the innocence and purity of a baby’s earliest days, creating memories to cherish forever.</p>
+        </div>
+    </div>
+
+    <div class="hot">
+        <div class="late">
+            <h2> Family First Moments </h2>
+            <p>Celebrate the beauty of new beginnings with heartwarming family portraits. Whether it’s mom’s first cuddle or dad’s gentle kiss, our photographers freeze these emotional milestones with elegance and care.</p>
+        </div>
+
+        <div class="dark">
+            <img src="pics/Newborn baby/newborn photo fam-6.jpg" alt="">
+        </div>
+    </div>
+
+    <div class="head">
+        <h2>Newborn Baby Services</h2>
+        <section class="info-section">
+            <div class="card">
+                <a href="#new"><img src="pics/Newborn baby/newborn photo-1.jpg" alt="Donate Food">
+                <h3>Themes</a></h3>
+            </div>
+
+            <div class="card">
+                <a href="#new"><img src="pics/Newborn baby/baby cloth photo-3.jpg" alt="Donate Food">
+                <h3>Customes</a></h3>
+            </div>
+
+            <div class="card">
+                <a href="#new"><img src="pics/Newborn baby/newborn props.jpg" alt="Donate Food">
+                <h3>Props</a></h3>
+            </div>
+        </section>
+
+        <section class="demo">
+            <div class="photo">
+                <a href="#new"><img src="pics/Newborn baby/newborn photo fam-7.jpg" alt="Donate Food">
+                <h3>Family Photoshoot</a></h3>
+            </div>
+
+            <div class="photo">
+                <a href="#new"><img src="pics/Pre Wedding/photographer.jpeg" alt="">
+                <h3>photographer</a></h3>
+            </div>
+
+            <div class="photo">
+                <a href="#new"><img src="pics/Newborn baby/newborn photo fam-3.jpg" alt="">
+                <h3>Poses</a></h3>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+            <div id="all">
+            <div class="footer-content">
+                <div>
+                    <h3>Contact Us</h3>
+                    <p>Email: info@sarahsevents.com</p>
+                    <p>Phone:(91)7010546712</p>
+                    <p>Address: 123 Trunk Road, Poonamallee, Chennai 600056</p>
+                </div>
+                <div class="socials">
+                    <h3>Connect With Us</h3>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+                </div>  
+                <div class="footer-bottom">
+                    <p>© 2025 Sarahs Events. All Rights Reserved.</p>
+                </div>
+            </div>
+          
+    </footer>
+       <script>
+        // Toggle dropdown on mobile
+        document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+            toggle.addEventListener('click', (e) => {
+                const dropdown = toggle.parentElement;
+                const isMobile = window.innerWidth <= 768;
+
+                if (isMobile) {
+                    e.preventDefault(); // Prevent navigation on mobile
+                    e.stopPropagation(); // Prevent event bubbling
+                    // Toggle current dropdown
+                    const isActive = dropdown.classList.contains('active');
+                    // Close all dropdowns
+                    document.querySelectorAll('.dropdown').forEach(d => {
+                        d.classList.remove('active');
+                    });
+                    // Open current dropdown if it was not active
+                    if (!isActive) {
+                        dropdown.classList.add('active');
+                    }
+                }
+            });
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            const isMobile = window.innerWidth <= 768;
+            if (isMobile) {
+                const dropdowns = document.querySelectorAll('.dropdown');
+                const isClickInside = Array.from(dropdowns).some(dropdown => 
+                    dropdown.contains(e.target)
+                );
+                if (!isClickInside) {
+                    dropdowns.forEach(dropdown => {
+                        dropdown.classList.remove('active');
+                    });
+                }
+            }
+        });
+
+        // Ensure dropdown closes when main menu closes
+        const menuToggle = document.getElementById('menu-toggle');
+        menuToggle.addEventListener('change', () => {
+            if (!menuToggle.checked) {
+                document.querySelectorAll('.dropdown').forEach(dropdown => {
+                    dropdown.classList.remove('active');
+                });
+            }
+        });
+    </script>
+
+
+</body>
+</html>

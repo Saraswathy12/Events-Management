@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    
+    <nav>
+        <div class="menu_bar">
+            <div class="menu-grid">
+                <h1 class="logo">Sarahs<span>Events</span></h1>
+                <label for="menu-toggle" class="hamburger">
+                    <i class="fas fa-bars" id="hum"></i>
+                </label>
+            </div>
+            <input type="checkbox" id="menu-toggle">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li class="dropdown">
+                    <a href="services.html" class="dropdown-toggle">Services<i class="fas fa-caret-down"></i></a>
+                    <div class="dropdown_menu">
+                        <ul>
+                            <li><a href="birth.html">Birthday</a></li>
+                            <li><a href="proposal.html">Proposal</a></li>
+                            <li><a href="pre.html">Pre-Wedding</a></li>
+                            <li><a href="wed.html">Wedding</a></li>
+                            <li><a href="shower.html">Baby Shower</a></li>
+                            <li><a href="new.html">Newborn</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="zoom">
+        <div class="zoom-box">
+            <img src="pics/event-17.webp" alt="image 1">
+            <img src="pics/event-21.avif" alt="image 2">
+            <img src="pics/event-6.avif" alt="image 3">
+            <img src="pics/event-18.jpg" alt="image 4">
+        </div>
+    </div>
+
+    <div class="heading">
+        <h1>Where Your Vision Meets Our Passion</h1>
+        <br>
+        <h2>Turning Moments into Magical Memories</h2>
+        <br>
+        <h2>We Plan. You Celebrate.</h2>
+    </div>
+
+    
+    <div class="button">
+        <div class="but">
+            <a href="contact.html" class="btn-link">Let's Get in Touch</a>
+        </div>
+    </div>
+
+    <section class="info-section">
+        <div class="card">
+            <a href="birth.html"><img src="pics/Birthday/birth-5.jpeg" alt="Donate Food">
+            <h3>Birthday</a></h3>
+        </div>
+
+        <div class="card">
+            <a href="proposal.html"><img src="pics/Proposal/proposal-1.jpeg" alt="Volunteer">
+            <h3>Proposal</a></h3>
+        </div>
+
+        <div class="card">
+            <a href="pre.html"><img src="pics/Pre Wedding/pre dress-2.avif" alt="Contact Us">
+            <h3>Pre-Wedding</a></h3>
+        </div>
+    </section>
+
+    <section class="demo">
+        <div class="photo">
+            <a href="wed.html"><img src="pics/Wedding/entry-1.jpeg" alt="">
+            <h3>Wedding</a></h3>
+        </div>
+
+        <div class="photo">
+            <a href="shower.html"><img src="pics/Baby shower/b s photo-2.jpg" alt="">
+            <h3>Baby Shower</a></h3>
+        </div>
+
+        <div class="photo">
+            <a href="new.html"><img src="pics/Newborn baby/newborn photo-1.jpg" alt="">
+            <h3>Newborn</a></h3>
+        </div>
+    </section>
+
+    <footer>
+        <div id="all">
+            <div class="footer-content">
+                <div>
+                    <h3>Contact Us</h3>
+                    <p>Email: info@sarahsevents.com</p>
+                    <p>Phone:(91)7010546712</p>
+                    <p>Address: 123 Trunk Road, Poonamallee, Chennai 600056</p>
+                </div>
+                <div class="socials">
+                    <h3>Connect With Us</h3>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+                </div>  
+                <div class="footer-bottom">
+                    <p>© 2025 Sarahs Events. All Rights Reserved.</p>
+                </div>
+            </div>
+          
+    </footer>
+
+    <script>
+        // const hamburger = document.querySelector('.hamburger');
+        // const navLinks = document.querySelector('.nav-links');
+
+        // hamburger.addEventListener('click', () => {
+        // navLinks.classList.toggle('active');
+        // }); document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+         document.querySelectorAll('.dropdown-toggle').forEach(toggle => {   
+        toggle.addEventListener('click', (e) => {
+                const dropdown = toggle.parentElement;
+                const isMobile = window.innerWidth <= 768;
+
+                if (isMobile) {
+                    e.preventDefault(); // Prevent navigation on mobile
+                    e.stopPropagation(); // Prevent event bubbling
+                    // Toggle current dropdown
+                    const isActive = dropdown.classList.contains('active');
+                    // Close all dropdowns
+                    document.querySelectorAll('.dropdown').forEach(d => {
+                        d.classList.remove('active');
+                    });
+                    // Open current dropdown if it was not active
+                    if (!isActive) {
+                        dropdown.classList.add('active');
+                    }
+                }
+            });
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            const isMobile = window.innerWidth <= 768;
+            if (isMobile) {
+                const dropdowns = document.querySelectorAll('.dropdown');
+                const isClickInside = Array.from(dropdowns).some(dropdown => 
+                    dropdown.contains(e.target)
+                );
+                if (!isClickInside) {
+                    dropdowns.forEach(dropdown => {
+                        dropdown.classList.remove('active');
+                    });
+                }
+            }
+        });
+
+        // Ensure dropdown closes when main menu closes
+        const menuToggle = document.getElementById('menu-toggle');
+        menuToggle.addEventListener('change', () => {
+            if (!menuToggle.checked) {
+                document.querySelectorAll('.dropdown').forEach(dropdown => {
+                    dropdown.classList.remove('active');
+                });
+            }
+        });
+   
+    </script>
+
+
+    
+</body>
+</html>

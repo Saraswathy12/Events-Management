@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events</title>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="proposal.css">
+</head>
+<body>
+      <nav>
+        <div class="menu_bar">
+            <div class="menu-grid">
+                <h1 class="logo">Sarahs<span>Events</span></h1>
+                <label for="menu-toggle" class="hamburger">
+                    <i class="fas fa-bars" id="hum">
+                    </i>
+                </label>    
+            </div>        
+                  
+            <input type="checkbox" id="menu-toggle">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li class="dropdown">
+                    <a href="services.html" class="dropdown-toggle">Services
+                    <i class="fas fa-caret-down"></i>
+                          
+                        </a> 
+                    <div class="dropdown_menu">
+                        <ul>
+                            <li><a href="birth.html">Birthday</a></li>
+                            <li><a href="proposal.html">Proposal</a></li>
+                            <li><a href="pre.html">Pre-Wedding</a></li>
+                            <li><a href="wed.html">Wedding</a></li>
+                            <li><a href="shower.html">Baby Shower</a></li>
+                            <li><a href="new.html">Newborn</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="zoom">
+        <div class="zoom-box">
+            <img src="pics/Proposal/proposal-12.jpg" alt="image 1">
+            <img src="pics/Proposal/proposal-6.jpg" alt="image 2">
+            <img src="pics/Proposal/proposal-4.jpg" alt="image 3">
+            <img src="pics/Proposal/proposal-8.jpg" alt="image 4">
+        </div>
+    </div>
+    
+    <div class="choco">
+        <div class="milk">
+            <img src="pics/Proposal/proposal-7.jpeg" alt="">
+        </div>
+
+        <div class="powder">
+            <h2>"Under the Stars – A Magical Rooftop Proposal"</h2>
+            <p>Imagine a night filled with twinkling fairy lights, candlelit dinners, and the city skyline as the backdrop. Our "Under the Stars" proposal package turns a simple rooftop into a romantic paradise where love takes center stage. From ambient music and customized décor to a surprise photographer capturing the “yes” moment, we ensure every detail reflects your love story. Perfect for couples who dream of a private, elegant proposal with a view.</p>
+        </div>
+    </div>
+
+    <div class="hot">
+        <div class="late">
+            <h2>"Seaside Serenity – Beachside Marry Me Proposal"</h2>
+            <p>Our “Seaside Serenity” proposal is a dreamy experience on the sands — a heart drawn on the beach, fairy lights in the breeze, and waves as your background music. We take care of every detail: rose petals, customized signboards, light arrangements, and a chilled champagne toast. Whether at sunset or beneath the moonlight, this proposal is pure magic for beach lovers and hopeless romantics.</p>
+        </div>
+
+        <div class="dark">
+            <img src="pics/Proposal/proposal-4.jpg" alt="">
+        </div>
+    </div>
+
+    <div class="head">
+        <h2>Proposal Services</h2>
+        <section class="info-section">
+            <div class="card">
+                <a href="#proposal"><img src="pics/Proposal/proposal-1.jpeg" alt="Donate Food">
+                <h3>Decorations</a></h3>
+            </div>
+
+            <div class="card">
+                <a href="#proposal"><img src="pics/Proposal/proposal-8.jpg" alt="Donate Food">
+                <h3>Proposal Themes</a></h3>
+            </div>
+
+            <div class="card">
+                <a href="#proposal"><img src="pics/Birthday/cakes adult-2.jpg" alt="Donate Food">
+                <h3>Cakes</a></h3>
+            </div>
+        </section>
+
+        <section class="demo">
+            <div class="photo">
+                <a href="#proposal"><img src="pics/Proposal/proposal-7.jpeg" alt="Donate Food">
+                <h3>FireWorks</a></h3>
+            </div>
+
+            <div class="photo">
+                <a href="#proposal"><img src="pics/Proposal/proposal-5.jpg" alt="">
+                <h3>Dinner Date</a></h3>
+            </div>
+
+            <div class="photo">
+                <a href="#proposal"><img src="pics/Proposal/proposal-10.jpg" alt="">
+                <h3>Photoshoot</a></h3>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+            <div id="all">
+            <div class="footer-content">
+                <div>
+                    <h3>Contact Us</h3>
+                    <p>Email: info@sarahsevents.com</p>
+                    <p>Phone:(91)7010546712</p>
+                    <p>Address: 123 Trunk Road, Poonamallee, Chennai 600056</p>
+                </div>
+                <div class="socials">
+                    <h3>Connect With Us</h3>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+                </div>  
+                <div class="footer-bottom">
+                    <p>© 2025 Sarahs Events. All Rights Reserved.</p>
+                </div>
+            </div>
+          
+    </footer>
+        <script>
+        // Toggle dropdown on mobile
+        document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+            toggle.addEventListener('click', (e) => {
+                const dropdown = toggle.parentElement;
+                const isMobile = window.innerWidth <= 768;
+
+                if (isMobile) {
+                    e.preventDefault(); // Prevent navigation on mobile
+                    e.stopPropagation(); // Prevent event bubbling
+                    // Toggle current dropdown
+                    const isActive = dropdown.classList.contains('active');
+                    // Close all dropdowns
+                    document.querySelectorAll('.dropdown').forEach(d => {
+                        d.classList.remove('active');
+                    });
+                    // Open current dropdown if it was not active
+                    if (!isActive) {
+                        dropdown.classList.add('active');
+                    }
+                }
+            });
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            const isMobile = window.innerWidth <= 768;
+            if (isMobile) {
+                const dropdowns = document.querySelectorAll('.dropdown');
+                const isClickInside = Array.from(dropdowns).some(dropdown => 
+                    dropdown.contains(e.target)
+                );
+                if (!isClickInside) {
+                    dropdowns.forEach(dropdown => {
+                        dropdown.classList.remove('active');
+                    });
+                }
+            }
+        });
+
+        // Ensure dropdown closes when main menu closes
+        const menuToggle = document.getElementById('menu-toggle');
+        menuToggle.addEventListener('change', () => {
+            if (!menuToggle.checked) {
+                document.querySelectorAll('.dropdown').forEach(dropdown => {
+                    dropdown.classList.remove('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
